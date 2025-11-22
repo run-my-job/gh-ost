@@ -4,11 +4,11 @@ on: [pull_request]
 
 jobs:
   docker-tests:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
     strategy:
       fail-fast: false
       matrix:
-        image: ['mysql/mysql-server:5.7.41','mysql:8.0.41','mysql:8.4.3','percona/percona-server:8.0.41-32']
+        image: ['mysql/mysql-server:5.7.41', 'mysql:8.0.41', 'mysql:8.4.3', 'percona/percona-server:8.0.41-32']
     env:
       TEST_MYSQL_IMAGE: ${{ matrix.image }}
 
